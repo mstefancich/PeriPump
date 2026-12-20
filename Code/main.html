@@ -1,0 +1,57 @@
+<html>
+<head> 
+	<title>Peristaltic pump controller</title> 
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,"> 
+	<style>
+      body { background-color: lightblue; }
+      input[type=range] {
+            margin-right: 25px; 
+            margin-left: 25px; 
+            width: 350px ; 
+           } 
+     input[type=range]::-webkit-slider-runnable-track {
+            background: aqua;
+            height: 8px;
+            }
+     input[type=range]::-webkit-slider-thumb {
+            border: none;
+            height: 16px;
+            width: 16px;
+            background: blue;
+            margin-top: -4px;
+            }
+      html{font-family: Helvetica; display:inline-block; margin: 0px auto; text-align: center;}
+             h1{color: #0F3376; padding: 2vh;}
+             p{font-size: 1.5rem;}.button{display: inline-block; background-color: #800000; border: none; 
+border-radius: 4px; color: white; padding: 16px 40px; text-decoration: none; font-size: 30px; margin: 2px; cursor: pointer;}
+.button2{background-color: SpringGreen;}.button3{background-color: #4286f4;}
+      #value {margin-left: 0px ; margin-top: 0px ;}
+	</style>
+</head>
+<body> 
+	<h1>Peristaltic Pump Web Server</h1> 
+	<p>Pump state: <strong> PH_PUMP_STATE </strong>, 
+            direction:<strong> PH_PUMP_DIRECTION </strong>, 
+            Speed: <strong> PH_PUMP_SPEED (RPM) </strong></p>
+	<p><a PH_RUN_VISIBILITY href="/?pump=on"><button type="button" class="button">RUN</button></a></p>
+	<p PH_STOP_VISIBILITY><a href="/?pump=off"><button type="button" class="button button2" >STOP</button></a></p>
+	<p PH_FORWARD_VISIBILITY><a href="/?pump=forward"><button type="button" class="button button3">PUMP FORWARD</button></a></p>
+	<p PH_REVERSE_VISIBILITY><a href="/?pump=reverse"><button type="button" class="button button3" >PUMP REVERSE</button></a></p>
+    <form action="" method="get">
+      <label for="PWM">Pump Speed: <output id="value"></output>RPM</label>
+      <input type="range" id="PWM" name="PWM" min="6" max="240" step="1" value="PH_PUMP_SPEED">
+      <input type="submit" class="button button3" name="Command_1" value="SET_SPEED">
+     </form>
+    
+    <script>
+    const value = document.querySelector("#value");
+    const input = document.querySelector("#PWM");
+    value.textContent = input.value;
+    input.addEventListener("input", (event) => { 
+      value.textContent = event.target.value;
+        });
+
+    </script>
+</body>
+</html>
